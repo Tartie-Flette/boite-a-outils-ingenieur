@@ -6,18 +6,28 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <meta name="description" content="Hub de Révision Fondamental - Électronique et Génie Électrique">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-  <!-- Thème Docsify propre et moderne (Vue) -->
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  
+  <!-- Style Docsify Darklight Theme (Remplace le thème par défaut pour le switch clair/sombre) -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/dist/style.min.css" title="docsify-darklight-theme" type="text/css" />
+  
   <!-- KaTeX CSS requis pour le rendu des équations LaTeX -->
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css"/>
+  
   <style>
-    /* Ajustements CSS pour maximiser la densité visuelle sur grand écran et mobile */
-    .sidebar {
-      background-color: #f8f9fa;
+    /* Optimisation du confort visuel général et de la lisibilité */
+    :root {
+      --docsifybars-stroke-width: 1px;
     }
     .markdown-section {
       max-width: 900px;
-      padding: 30px 15px 40px 15px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+    /* Style personnalisé pour les blocs d'équations KaTeX */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 10px 0;
     }
     kbd {
       background-color: #f1f3f5;
@@ -25,34 +35,75 @@
       border-radius: 3px;
       padding: 2px 4px;
     }
+    /* Rendre les tableaux responsives pour éviter le chevauchement sur mobile */
+    table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
   </style>
 </head>
 <body>
-  <!-- Conteneur principal de l'application -->
   <div id="app">Chargement du Hub de Révision...</div>
   <script>
     window.$docsify = {
       name: 'Hub de Révision',
       repo: '',
-      // Configuration de la navigation par barre latérale
       loadSidebar: true,
       subMaxLevel: 3,
       auto2top: true,
+      
       // Configuration du plugin de recherche
       search: {
-        maxAge: 86400000, // Expiration du cache (1 jour)
+        maxAge: 86400000,
         paths: 'auto',
-        placeholder: 'Rechercher un concept, formule ou composant...',
+        placeholder: 'Rechercher...',
         noData: 'Aucun résultat trouvé !',
         depth: 6
+      },
+      
+      // Configuration du thème Clair/Sombre (Chaleureux et contrasté)
+      darklightTheme: {
+        siteFont: 'Inter, system-ui, -apple-system, sans-serif',
+        defaultTheme: 'light',
+        codeFontFamily: 'Fira Code, Roboto Mono, monospace',
+        bodyFontSize: '15.5px',
+        dark: {
+          background: '#181a1b',
+          toggleBtnBg: '#343a40',
+          textColor: '#e8e6e3',
+          codeBackgroundColor: '#2b2d42',
+          codeTextColor: '#f8f9fa',
+          borderColor: '#383c3e',
+          blockQuoteColor: '#e07a5f',
+          highlightColor: '#e07a5f',
+          sidebarSublink: '#a8dadc',
+          sidebarActiveColor: '#e07a5f'
+        },
+        light: {
+          background: '#fffefb',       /* Blanc chaud ivoire très doux pour les yeux */
+          toggleBtnBg: '#f8f9fa',
+          textColor: '#2c3539',        /* Ardoise foncé doux à haut contraste */
+          codeBackgroundColor: '#f5f2eb', /* Beige sable chaud pour les blocs de code */
+          codeTextColor: '#d95d39',    /* Terracotta/Rouille chaud pour le code */
+          borderColor: '#eae6df',
+          blockQuoteColor: '#d95d39',
+          highlightColor: '#d95d39',
+          sidebarSublink: '#5c5061',
+          sidebarActiveColor: '#d95d39'
+        }
       }
     }
   </script>
-  <!-- Noyau de Docsify -->
+  <!-- Noyau Docsify -->
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
-  <!-- Plugin de recherche en texte intégral -->
+  <!-- Plugin de recherche -->
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
-  <!-- Plugin KaTeX pour le rendu à la volée des équations LaTeX -->
+  <!-- Plugin KaTeX pour les formules mathématiques -->
   <script src="//cdn.jsdelivr.net/npm/docsify-katex@latest/dist/docsify-katex.js"></script>
+  <!-- Script pour le thème Switcher Clair/Sombre -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/dist/index.min.js" type="text/javascript"></script>
 </body>
 </html>
