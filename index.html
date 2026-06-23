@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hub de Révision Fondamental</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="description" content="Hub de Révision Fondamental - Électronique et Génie Électrique">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <!-- Thème Docsify propre et moderne (Vue) -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <!-- KaTeX CSS requis pour le rendu des équations LaTeX -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css"/>
+  <style>
+    /* Ajustements CSS pour maximiser la densité visuelle sur grand écran et mobile */
+    .sidebar {
+      background-color: #f8f9fa;
+    }
+    .markdown-section {
+      max-width: 900px;
+      padding: 30px 15px 40px 15px;
+    }
+    kbd {
+      background-color: #f1f3f5;
+      border: 1px solid #dee2e6;
+      border-radius: 3px;
+      padding: 2px 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Conteneur principal de l'application -->
+  <div id="app">Chargement du Hub de Révision...</div>
+  <script>
+    window.$docsify = {
+      name: 'Hub de Révision',
+      repo: '',
+      // Configuration de la navigation par barre latérale
+      loadSidebar: true,
+      subMaxLevel: 3,
+      auto2top: true,
+      // Configuration du plugin de recherche
+      search: {
+        maxAge: 86400000, // Expiration du cache (1 jour)
+        paths: 'auto',
+        placeholder: 'Rechercher un concept, formule ou composant...',
+        noData: 'Aucun résultat trouvé !',
+        depth: 6
+      }
+    }
+  </script>
+  <!-- Noyau de Docsify -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
+  <!-- Plugin de recherche en texte intégral -->
+  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+  <!-- Plugin KaTeX pour le rendu à la volée des équations LaTeX -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-katex@latest/dist/docsify-katex.js"></script>
+</body>
+</html>
